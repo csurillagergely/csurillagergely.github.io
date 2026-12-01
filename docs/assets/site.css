@@ -18,9 +18,6 @@ h1 span{display:block;color:#264bbb}
 .intro{margin:25px 0 14px;max-width:57ch}
 .aside{color:#576275;font-size:14px}
 .contact{display:inline-block;margin-top:22px;color:#23479d;font-size:14px}
-.art{background:#2344a8;position:relative;overflow:hidden;aspect-ratio:1.05}
-.art i{position:absolute;inset:calc(-28% + var(--n)*3.1%) calc(-57% + var(--n)*3.1%);border:1.6px solid #c4d7ff;border-radius:49%;transform:rotate(-40deg)}
-.art img{position:absolute;width:100%;height:100%;object-fit:cover}
 .sectionhead{border-top:2px solid;padding:19px 0}
 .sectionhead h2{font-size:20px;letter-spacing:-.06em}
 .sectionhead a,footer{font-size:13px}
@@ -36,7 +33,6 @@ footer{margin-top:42px;padding:20px 0;border-top:1px solid #c9cdd2}
 @media(max-width:700px){header{align-items:flex-start;flex-direction:column;gap:10px;padding:18px 0}
 nav{gap:19px;flex-wrap:wrap}
 .hero{grid-template-columns:1fr;padding:36px 0;gap:28px}
-.art{aspect-ratio:1.8}
 .sectionhead,footer{align-items:baseline;flex-wrap:wrap;gap:7px}
 .choices{font-size:12px}
 .choices a{padding:5px}
@@ -50,3 +46,6 @@ nav a[aria-current]{color:#23479d;text-decoration:underline}
 a:focus-visible{outline:2px solid #264bbb;outline-offset:4px}
 .cv-link{font-weight:bold;color:#23479d}
 
+.portrait{display:block;width:100%;height:auto;max-height:480px;object-fit:cover;object-position:center 25%}
+.language{border-left:1px solid #c9cdd2;padding-left:1em;color:#23479d}
+@media(max-width:700px){.portrait{max-width:320px;max-height:370px}.paper{grid-template-columns:45px 1fr}}
