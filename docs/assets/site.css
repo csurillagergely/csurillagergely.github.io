@@ -46,6 +46,10 @@ nav a[aria-current]{color:#23479d;text-decoration:underline}
 a:focus-visible{outline:2px solid #264bbb;outline-offset:4px}
 .cv-link{font-weight:bold;color:#23479d}
 
-.portrait{display:block;width:100%;height:auto;max-height:480px;object-fit:cover;object-position:center 25%}
+.portrait{display:block;width:min(100%,190px);height:auto;justify-self:center}
 .language{border-left:1px solid #c9cdd2;padding-left:1em;color:#23479d}
-@media(max-width:700px){.portrait{max-width:320px;max-height:370px}.paper{grid-template-columns:45px 1fr}}
+@media(max-width:700px){.portrait{max-width:150px;justify-self:start}.paper{grid-template-columns:45px 1fr}}
+
+.affiliations{font-size:14px;color:#576275}
+.affiliations p{font-weight:600;color:#181d25}
+.affiliations ul{margin:.25rem 0 0;padding-left:1rem;list-style:none}
