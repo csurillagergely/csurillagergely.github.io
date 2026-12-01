@@ -1,0 +1,7 @@
+# Gergely Csurilla — academic website
+
+The website is in `docs/`. Open `docs/index.html` in a browser to preview it locally.
+
+For GitHub Pages, select **Deploy from a branch**, **main**, **/docs** in the repository’s Pages settings. Saving changes to this directory on the publishing branch updates the site.
+
+Edit the introduction and selected papers in `docs/index.html`, the publication list in `docs/publications.html`, and ongoing projects in `docs/current-work.html`. Replace `docs/assets/Csurilla-CV.pdf` to update the CV at its permanent relative URL. All four pages share `docs/assets/site.css`.
