@@ -18,10 +18,11 @@ groups = {
 
 def article(record):
     r = {key: escape(str(value)) for key, value in record.items()}
+    byline = r["authors"] + "<br>" if r["authors"] else ""
     return f'''<article class="paper">
     <time>{r["year"]}</time>
     <div><h3><a href="{r["url"]}">{r["title"]}</a></h3>
-    <p class="meta">{r["authors"]}<br><em>{r["venue"]}</em></p></div>
+    <p class="meta">{byline}<em>{r["venue"]}</em></p></div>
 </article>'''
 
 
