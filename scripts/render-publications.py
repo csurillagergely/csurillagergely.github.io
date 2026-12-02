@@ -7,10 +7,10 @@ root = Path(__file__).resolve().parents[1]
 records = json.loads((root / "content/publications.json").read_text())
 groups = {
     "articles": ("Journal articles", "Folyóiratcikkek"),
+    "preprint": ("Preprints", "Preprintek"),
     "chapters": ("Book chapters", "Könyvfejezetek"),
     "books": ("Edited volumes", "Szerkesztett kötetek"),
     "thesis": ("Doctoral thesis", "Doktori értekezés"),
-    "preprint": ("Preprints", "Preprintek"),
     "public": ("Public writing", "Ismeretterjesztő írások"),
 }
 
