@@ -12,7 +12,6 @@ groups = {
     "thesis": ("Doctoral thesis", "Doktori értekezés"),
     "preprint": ("Preprints", "Preprintek"),
     "public": ("Public writing", "Ismeretterjesztő írások"),
-    "conference": ("Conference papers and abstracts", "Konferencia-előadások és absztraktok"),
 }
 
 
