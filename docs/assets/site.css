@@ -24,6 +24,7 @@ h1 span{display:block;color:#264bbb}
 .paper{display:grid;grid-template-columns:80px 1fr;gap:12px;border-top:1px solid #d5d9de;padding:20px 0}
 .paper a{font-size:18px;font-weight:600;line-height:1.4;text-decoration:none}
 .paper a:hover{text-decoration:underline}
+.paper .related a{font:inherit;color:#23479d;text-decoration:underline}
 .meta{font-size:14px;color:#535d6b;margin-top:4px}
 footer{margin-top:42px;padding:20px 0;border-top:1px solid #c9cdd2}
 .choices{background:#f2f4f7;justify-content:center;padding:9px 14px;gap:6px;flex-wrap:wrap;font-size:13px}

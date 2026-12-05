@@ -15,13 +15,30 @@ groups = {
 }
 
 
-def article(record):
+journals = {r["mtmt"]: r for r in records if r["group"] == "articles"}
+summaries = {}
+for item in records:
+    if "journal_article" in item:
+        summaries.setdefault(item["journal_article"], []).append(item)
+
+
+def article(record, lang):
     r = {key: escape(str(value)) for key, value in record.items()}
     byline = r["authors"] + "<br>" if r["authors"] else ""
+    links = []
+    for summary in summaries.get(record.get("mtmt"), []):
+        outlet = summary["venue"].split(",")[0]
+        label = ("Read in Hungarian", "A kutatásról magyarul")[lang]
+        links.append(f'<a href="{escape(summary["url"])}">{label} ({escape(outlet)})</a>')
+    if "journal_article" in record:
+        journal = journals[record["journal_article"]]
+        label = ("Journal article", "Eredeti tanulmány")[lang]
+        links.append(f'<a href="{escape(journal["url"])}">{label}</a>')
+    related = '<p class="meta related">' + " · ".join(links) + '</p>' if links else ""
     return f'''<article class="paper">
     <time>{r["year"]}</time>
     <div><h3><a href="{r["url"]}">{r["title"]}</a></h3>
-    <p class="meta">{byline}<em>{r["venue"]}</em></p></div>
+    <p class="meta">{byline}<em>{r["venue"]}</em></p>{related}</div>
 </article>'''
 
 
@@ -41,9 +58,9 @@ for lang, directory in enumerate([root / "docs", root / "docs/hu"]):
             continue
         label = labels[lang]
         links.append(f'<a href="#{group}">{label}</a>')
-        articles = "\n".join(article(r) for r in sorted(rows, key=lambda r: -r["year"]))
+        articles = "\n".join(article(r, lang) for r in sorted(rows, key=lambda r: -r["year"]))
         sections.append(f'<section id="{group}"><h2 class="pub-heading">{label}</h2>\n{articles}</section>')
     update(directory / "publications.html", '<div class="pub-links">' + " · ".join(links) +
            '</div>\n' + "\n".join(sections))
     selected = sorted((r for r in records if "featured" in r), key=lambda r: r["featured"])
-    update(directory / "index.html", "\n".join(article(r) for r in selected))
+    update(directory / "index.html", "\n".join(article(r, lang) for r in selected))
