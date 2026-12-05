@@ -54,7 +54,9 @@ a:focus-visible{outline:2px solid #264bbb;outline-offset:4px}
 
 .affiliations{font-size:14px;color:#576275}
 .affiliations p{font-weight:600;color:#181d25}
-.affiliations ul{margin:.25rem 0 0;padding-left:1rem;list-style:none}
+.affiliations ul{margin:.25rem 0 0;padding-left:1.35rem;list-style:disc outside}
+.affiliations li::marker{color:#264bbb;font-size:.85em}
+.affiliations li+li{margin-top:.25rem}
 
 .profile-heading{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-bottom:24px}
 .profile-heading h1{font-size:clamp(40px,6.6vw,84px)}
