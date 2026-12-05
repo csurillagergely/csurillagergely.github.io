@@ -29,10 +29,14 @@ def article(record, lang):
     for summary in summaries.get(record.get("mtmt"), []):
         outlet = summary["venue"].split(",")[0]
         label = ("Read in Hungarian", "A kutatásról magyarul")[lang]
+        if summary.get("early_results"):
+            label = ("Early findings in Hungarian", "A kutatás korábbi eredményei")[lang]
         links.append(f'<a href="{escape(summary["url"])}">{label} ({escape(outlet)})</a>')
     if "journal_article" in record:
         journal = journals[record["journal_article"]]
         label = ("Journal article", "Eredeti tanulmány")[lang]
+        if record.get("early_results"):
+            label = (f'Journal article ({journal["year"]})', f'Későbbi folyóiratcikk ({journal["year"]})')[lang]
         links.append(f'<a href="{escape(journal["url"])}">{label}</a>')
     related = '<p class="meta related">' + " · ".join(links) + '</p>' if links else ""
     return f'''<article class="paper">
