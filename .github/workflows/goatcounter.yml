@@ -1,0 +1,28 @@
+name: Check GoatCounter access
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/goatcounter.yml'
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        site: [csurillagergely, sportrade]
+    steps:
+      - name: Check statistics access
+        env:
+          TOKEN: ${{ secrets.GOATCOUNTER_API_TOKEN }}
+          SITE: ${{ matrix.site }}
+          SPORTRADE_TOKEN: ${{ secrets.SPORTRADE_GOATCOUNTER_API_TOKEN }}
+        run: |
+          if [[ "$SITE" == sportrade && -n "$SPORTRADE_TOKEN" ]]; then TOKEN="$SPORTRADE_TOKEN"; fi
+          test -n "$TOKEN" || { echo "Missing API token"; exit 1; }
+          status=$(curl --silent --show-error --max-time 30 --output "$RUNNER_TEMP/stats.json" --write-out '%{http_code}' \
+            -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
+            "https://$SITE.goatcounter.com/api/v0/stats/total")
+          echo "$SITE returned HTTP $status"
+          [[ "$status" == 200 ]] && jq -e 'type == "object" and has("total")' "$RUNNER_TEMP/stats.json" >/dev/null
