@@ -15,7 +15,7 @@ jobs:
     steps:
       - name: Check statistics access
         env:
-          TOKEN: ${{ secrets.GOATCOUNTER_API_TOKEN }}
+          TOKEN: ${{ secrets.GOATCOUNTER_API }}
           SITE: ${{ matrix.site }}
           SPORTRADE_TOKEN: ${{ secrets.SPORTRADE_GOATCOUNTER_API_TOKEN }}
         run: |
