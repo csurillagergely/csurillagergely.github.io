@@ -39,9 +39,16 @@ def article(record, lang):
             label = (f'Journal article ({journal["year"]})', f'Későbbi folyóiratcikk ({journal["year"]})')[lang]
         links.append(f'<a href="{escape(journal["url"])}">{label}</a>')
     related = '<p class="meta related">' + " · ".join(links) + '</p>' if links else ""
-    return f'''<article class="paper">
-    <time>{r["year"]}</time>
-    <div><h3><a href="{r["url"]}">{r["title"]}</a></h3>
+    scope = date = url = headline = ""
+    if record["group"] in ("articles", "preprint"):
+        scope = ' itemscope itemtype="https://schema.org/ScholarlyArticle"'
+        date = ' itemprop="datePublished"'
+        url = ' itemprop="url"'
+        headline = ' itemprop="headline"'
+        byline = f'<span itemprop="creditText">{r["authors"]}</span><br>'
+    return f'''<article class="paper"{scope}>
+    <time{date}>{r["year"]}</time>
+    <div><h3{headline}><a{url} href="{r["url"]}">{r["title"]}</a></h3>
     <p class="meta">{byline}<em>{r["venue"]}</em></p>{related}</div>
 </article>'''
 

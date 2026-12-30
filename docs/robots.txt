@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://csurillagergely.github.io/sitemap.xml
